@@ -1,0 +1,1095 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You, Nisa — Will You Be My Girlfriend? 💖</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display, Pacifico & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Pengaturan Tipografi Kustom */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Latar Belakang Aurora Pastel Romantis */
+    .bg-aurora {
+      background: linear-gradient(-45deg, #ffe4e6, #fed7aa, #fae8ff, #f3e8ff, #fecdd3);
+      background-size: 400% 400%;
+      animation: auroraFlow 14s ease infinite;
+    }
+
+    @keyframes auroraFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Blob Cahaya Aurora Lembut di Latar Belakang */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.12); }
+    }
+
+    /* Kartu Glassmorphism Mewah */
+    .luxury-glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 
+        0 25px 60px -12px rgba(225, 29, 72, 0.16),
+        0 8px 24px -4px rgba(168, 85, 247, 0.1),
+        inset 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Animasi Segel Hati Berdetak */
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.14); }
+      60% { transform: scale(1); }
+    }
+
+    .animate-heart-pulse {
+      animation: heartPulse 1.8s infinite;
+    }
+
+    /* Animasi Melayang Halus */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-gentle-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Animasi Equalizer Musik */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #ec4899, #a855f7);
+      transition: height 0.2s ease;
+    }
+
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite alternate 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out infinite alternate 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s ease-in-out infinite alternate 0.1s; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    /* Partikel Kelopak Bunga / Bintang / Hati Melayang */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUpAndSway linear forwards;
+    }
+
+    @keyframes floatUpAndSway {
+      0% {
+        transform: translateY(105vh) translateX(0px) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(50vh) translateX(22px) rotate(180deg) scale(1);
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-12vh) translateX(-18px) rotate(360deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Transisi Halus untuk Tombol Menghindar */
+    #noBtn {
+      transition: left 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.2s ease;
+    }
+
+    /* Kursor Berkedip pada Typewriter */
+    .typewriter-cursor::after {
+      content: '|';
+      color: #ec4899;
+      animation: blinkCursor 0.8s infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Custom Range Slider Volume */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(244, 114, 182, 0.25);
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ec4899;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(236, 72, 153, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-aurora min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-x-hidden">
+
+  <!-- Dekorasi Cahaya Aurora di Latar Belakang -->
+  <div class="aurora-orb w-72 h-72 bg-pink-300 top-6 left-4"></div>
+  <div class="aurora-orb w-80 h-80 bg-purple-300 bottom-8 right-4" style="animation-delay: -4s;"></div>
+  <div class="aurora-orb w-64 h-64 bg-amber-200 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -7s;"></div>
+
+  <!-- Container Partikel Kelopak Bunga, Bintang & Hati -->
+  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- =========================================================
+       MINI MUSIC PLAYER (Muncul setelah amplop dibuka)
+       ========================================================= -->
+  <header id="musicPlayerBar" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md transition-all duration-500 opacity-0 -translate-y-4">
+    <div class="luxury-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-lg">
+      <!-- Info Lagu & Animasi Equalizer -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <button 
+          id="playPauseBtn" 
+          type="button"
+          aria-label="Play or Pause Music"
+          class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-400 text-white flex items-center justify-center shadow-md shadow-pink-500/25 shrink-0 active:scale-90 transition-transform cursor-pointer"
+        >
+          <!-- Icon Pause (Default saat mulai main) -->
+          <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <rect x="6" y="4" width="4" height="16" rx="1.5"/>
+            <rect x="14" y="4" width="4" height="16" rx="1.5"/>
+          </svg>
+          <!-- Icon Play -->
+          <svg id="playIcon" class="w-4 h-4 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <!-- Equalizer Bars -->
+            <div id="eqVisualizer" class="flex items-end gap-[2px] h-4 shrink-0 eq-playing">
+              <span class="eq-bar h-2"></span>
+              <span class="eq-bar h-3"></span>
+              <span class="eq-bar h-1.5"></span>
+              <span class="eq-bar h-2.5"></span>
+            </div>
+            <p id="trackTitle" class="text-xs font-bold text-slate-800 truncate">
+              ♪ Best Friend — Special Acoustic Melody for Nisa
+            </p>
+          </div>
+          <p id="trackSubtitle" class="text-[10px] text-pink-600 font-medium truncate">
+            Music Box & Piano Arrangement • Playing
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Volume & Upload MP3 Lokal -->
+      <div class="flex items-center gap-2 shrink-0">
+        <input 
+          id="volumeSlider" 
+          type="range" 
+          min="0" 
+          max="1" 
+          step="0.05" 
+          value="0.75" 
+          title="Volume Musik"
+          class="w-14 sm:w-16 cursor-pointer"
+        />
+        <!-- Tombol Unggah File MP3 Lokal Opsional -->
+        <label 
+          for="localAudioInput" 
+          title="Pilih file MP3 Best Friend dari perangkatmu"
+          class="px-2 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 text-[10px] font-semibold cursor-pointer transition-colors flex items-center gap-1"
+        >
+          <span>🎵</span>
+          <span class="hidden sm:inline">MP3</span>
+        </label>
+        <input id="localAudioInput" type="file" accept="audio/*" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STEP 1: AMPLOP PEMBUKA INTERAKTIF (OPENING ENVELOPE)
+       ========================================================= -->
+  <section id="envelopeScreen" class="relative z-20 w-full max-w-md transition-all duration-700 transform">
+    <div class="luxury-glass rounded-[2rem] p-7 sm:p-9 text-center relative overflow-hidden">
+      <!-- Ornamen Sudut Lembut -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-200/40 rounded-full blur-xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-200/40 rounded-full blur-xl pointer-events-none"></div>
+
+      <!-- Label Atas -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 border border-pink-200/80 text-pink-600 text-xs font-semibold shadow-sm mb-5">
+        <span>✨</span>
+        <span>Private & Confidential</span>
+        <span>✨</span>
+      </div>
+
+      <!-- Ilustrasi SVG Amplop Cinta dengan Segel Lilin Hati Berdetak -->
+      <div class="w-48 h-40 mx-auto mb-5 animate-gentle-float relative flex items-center justify-center">
+        <svg viewBox="0 0 240 190" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff1f2" />
+              <stop offset="100%" stop-color="#fce7f3" />
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fbcfe8" />
+              <stop offset="100%" stop-color="#f9a8d4" />
+            </linearGradient>
+            <linearGradient id="waxSeal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f43f5e" />
+              <stop offset="100%" stop-color="#be123c" />
+            </linearGradient>
+          </defs>
+
+          <!-- Bayangan Bawah -->
+          <ellipse cx="120" cy="176" rx="85" ry="9" fill="#f43f5e" opacity="0.14" />
+
+          <!-- Badan Amplop -->
+          <rect x="22" y="34" width="196" height="130" rx="18" fill="url(#envBody)" stroke="#f9a8d4" stroke-width="3" />
+
+          <!-- Lipatan Bawah Amplop -->
+          <path d="M25 160 L120 96 L215 160" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round" />
+
+          <!-- Lipatan Samping Kiri & Kanan -->
+          <path d="M24 38 L104 102 L24 160 Z" fill="#fce7f3" opacity="0.7" />
+          <path d="M216 38 L136 102 L216 160 Z" fill="#fce7f3" opacity="0.7" />
+
+          <!-- Tutup Amplop Atas -->
+          <path d="M24 38 Q120 118 216 38" fill="url(#envFlap)" stroke="#f472b6" stroke-width="2.5" stroke-linejoin="round" />
+
+          <!-- Segel Lilin Hati Berdetak di Tengah -->
+          <g class="animate-heart-pulse" style="transform-origin: 120px 96px;">
+            <circle cx="120" cy="96" r="24" fill="url(#waxSeal)" stroke="#ffe4e6" stroke-width="2.5" />
+            <path d="M120 109 C120 109 105 99 105 90 C105 85 109 82 113.5 82 C116.5 82 119 83.5 120 86 C121 83.5 123.5 82 126.5 82 C131 82 135 85 135 90 C135 99 120 109 120 109 Z" fill="#ffffff" />
+          </g>
+
+          <!-- Kilau Bintang Kecil -->
+          <circle cx="42" cy="24" r="3" fill="#f43f5e" opacity="0.7" />
+          <circle cx="198" cy="22" r="3.5" fill="#a855f7" opacity="0.7" />
+          <circle cx="206" cy="145" r="2.5" fill="#ec4899" opacity="0.6" />
+        </svg>
+      </div>
+
+      <!-- Judul Amplop -->
+      <p class="font-script text-xl sm:text-2xl text-pink-500 mb-1">
+        For You, Nisa
+      </p>
+      <h1 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">
+        Special Letter For You, Nisa ✨
+      </h1>
+      <p class="text-slate-600 text-sm leading-relaxed mb-7 px-2">
+        Ada sesuatu yang sudah lama ingin aku sampaikan secara jujur ke kamu. Pakai headset atau nyalakan volumenya dulu ya...
+      </p>
+
+      <!-- Tombol Buka Surat -->
+      <button 
+        id="openLetterBtn"
+        type="button"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:from-pink-600 hover:via-rose-600 hover:to-purple-600 text-white font-bold text-base sm:text-lg shadow-xl shadow-pink-500/30 hover:shadow-pink-500/45 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2.5"
+      >
+        <span>Buka Surat Ini</span>
+        <span class="text-xl">💌</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STEP 2 & 3: KARTU SURAT CINTA & PERTANYAAN UTAMA
+       ========================================================= -->
+  <main id="letterScreen" class="hidden relative z-20 w-full max-w-lg mt-14 sm:mt-16 mb-6 transition-all duration-700 transform opacity-0 scale-95">
+    <div class="luxury-glass rounded-[2rem] p-6 sm:p-8 text-center relative">
+      
+      <!-- Header Kartu -->
+      <div class="mb-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100/90 text-rose-600 text-xs font-bold tracking-wide mb-2">
+          From Best Friends to Something More 💕
+        </span>
+        <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 bg-clip-text text-transparent">
+          For You, Nisa
+        </h2>
+      </div>
+
+      <!-- Area Pesan Surat dengan Efek Typewriter / Paragraf Bertahap -->
+      <div class="bg-white/75 rounded-2xl p-4 sm:p-6 mb-5 border border-pink-100/90 text-left shadow-inner space-y-3 text-slate-700 text-sm sm:text-[15px] leading-relaxed min-h-[195px]">
+        <p id="para1" class="font-medium text-slate-800"></p>
+        <p id="para2"></p>
+        <p id="para3"></p>
+        
+        <!-- Tombol Lewati Animasi Ketik (Muncul saat masih mengetik) -->
+        <div id="skipTypingWrapper" class="pt-1 text-right">
+          <button 
+            id="skipTypingBtn" 
+            type="button" 
+            class="text-[11px] font-semibold text-pink-500 hover:text-pink-700 underline cursor-pointer"
+          >
+            Tampilkan semua teks ✨
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Pertanyaan Besar & Tombol Interaktif (Muncul setelah surat selesai diketik) -->
+      <div id="questionSection" class="transition-all duration-700 opacity-0 translate-y-3 pointer-events-none">
+        <div class="mb-5">
+          <p class="text-xs uppercase tracking-widest text-purple-500 font-bold mb-1">
+            So, here is my question...
+          </p>
+          <h3 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+            Will You Be My Girlfriend? 💖
+          </h3>
+          
+          <!-- Balon Teks Godaan Lucu -->
+          <div class="mt-2.5 min-h-[28px] flex items-center justify-center">
+            <span id="teaseBubble" class="inline-block px-3.5 py-1 rounded-full bg-purple-100/90 text-purple-700 text-xs font-semibold transition-all duration-300">
+              Jawab dari hati yang paling dalam ya~ 🥺✨
+            </span>
+          </div>
+        </div>
+
+        <!-- Tombol Pilihan: "Yes, I Will! 💖" & "Nggak 😅" -->
+        <div id="buttonsWrapper" class="flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative">
+          <button 
+            id="yesBtn"
+            type="button"
+            class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white font-bold text-base sm:text-lg shadow-xl shadow-rose-500/35 hover:shadow-rose-500/55 animate-heart-pulse active:scale-95 transition-all duration-200 cursor-pointer z-20 flex items-center gap-2"
+          >
+            <span>Yes, I Will!</span>
+            <span>💖</span>
+          </button>
+
+          <button 
+            id="noBtn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-white/90 hover:bg-slate-100 text-slate-600 font-semibold text-base border border-slate-200/90 shadow-sm cursor-pointer z-30"
+          >
+            Nggak 😅
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       STEP 4: LAYAR PERAYAAN SPESIAL (OFFICIAL CERTIFICATE)
+       ========================================================= -->
+  <section id="celebrationScreen" class="hidden relative z-30 w-full max-w-lg mt-14 sm:mt-16 mb-6 transition-all duration-700 transform opacity-0 scale-90">
+    <div class="luxury-glass rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden border-2 border-pink-200">
+      
+      <!-- Bingkai Dalam Sertifikat -->
+      <div class="border border-dashed border-rose-300 rounded-3xl p-5 sm:p-6 bg-white/65">
+        
+        <!-- Badge Sertifikat -->
+        <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 text-rose-600 text-xs font-bold uppercase tracking-wider mb-3">
+          <span>👑</span>
+          <span>Official Love Certificate</span>
+          <span>👑</span>
+        </div>
+
+        <!-- Ilustrasi SVG Cincin / Dua Hati Menyatu -->
+        <div class="w-28 h-28 mx-auto mb-3 animate-heart-pulse flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="82" fill="#ffe4e6" />
+            <circle cx="100" cy="100" r="68" fill="#fff1f2" stroke="#fda4af" stroke-width="2" stroke-dasharray="6 4" />
+            <!-- Hati Lavender -->
+            <path d="M118 142 C118 142 78 115 78 88 C78 74 89 64 102 64 C110 64 116 68 118 74 C120 68 126 64 134 64 C147 64 158 74 158 88 C158 115 118 142 118 142 Z" fill="#c084fc" opacity="0.85"/>
+            <!-- Hati Rose -->
+            <path d="M86 152 C86 152 44 123 44 94 C44 79 56 68 70 68 C78 68 84 72 86 79 C88 72 94 68 102 68 C116 68 128 79 128 94 C128 123 86 152 86 152 Z" fill="#f43f5e"/>
+            <path d="M56 86 C56 81 60 77 66 77" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Judul Utama Sertifikat -->
+        <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold bg-gradient-to-r from-rose-600 to-purple-600 bg-clip-text text-transparent mb-1">
+          Officially Together! 🎉
+        </h2>
+        <p class="font-script text-lg sm:text-xl text-pink-500 mb-4">
+          From Best Friends to Lovers 💕
+        </p>
+
+        <!-- Nama & Pesan Manis -->
+        <div class="bg-rose-50/80 rounded-2xl p-4 mb-4 border border-rose-100 text-slate-700 text-sm leading-relaxed">
+          <p class="font-bold text-rose-600 text-base mb-1">
+            Untuk Nisa Tersayang 💖
+          </p>
+          <p>
+            Terima kasih sudah menerima aku bukan cuma sebagai sahabat terbaikmu, tapi juga sebagai pasanganmu. Mulai detik ini, kebahagiaan dan senyummu adalah prioritas utamaku!
+          </p>
+        </div>
+
+        <!-- Tanggal Hari Ini Otomatis -->
+        <div class="bg-white rounded-2xl py-2.5 px-4 border border-purple-200/80 shadow-sm mb-5">
+          <p class="text-[11px] uppercase tracking-wider text-purple-500 font-semibold">
+            Tanggal Resmi Kita
+          </p>
+          <p id="officialDateText" class="text-sm sm:text-base font-bold text-slate-800 mt-0.5"></p>
+        </div>
+
+        <!-- Tombol Aksi: Kirim Balasan ke WhatsApp & Rayakan Lagi -->
+        <div class="space-y-2.5">
+          <a 
+            id="whatsappShareBtn"
+            href="https://wa.me/?text=Yes%2C%20I%20will%20be%20your%20girlfriend!%20%F0%9F%92%96%E2%9C%A8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/30 transform active:scale-95 transition-all flex items-center justify-center gap-2"
+          >
+            <span>Kirim Jawaban ke WhatsApp</span>
+            <span>💬💖</span>
+          </a>
+
+          <button 
+            id="moreConfettiBtn"
+            type="button"
+            class="w-full py-3 px-5 rounded-2xl bg-pink-100 hover:bg-pink-200/80 text-pink-700 font-bold text-sm transition-colors cursor-pointer"
+          >
+            Rayakan Lagi dengan Konfeti 🎊✨
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Audio Element Tersembunyi untuk File MP3 Lokal Opsional -->
+  <audio id="localAudioPlayer" loop></audio>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. WEB AUDIO API SYNTHESIZER ("BEST FRIEND" INSPIRED ACOUSTIC MELODY)
+     * =========================================================================
+     * Menghasilkan alunan piano elektrik / music box lembut & hangat
+     * yang terinspirasi dari progresi kord manis lagu "Best Friend".
+     */
+    class RomanticMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.isPlaying = false;
+        this.isCelebrationMode = false;
+        this.useLocalFile = false;
+        this.volume = 0.75;
+        this.timerId = null;
+        this.stepIndex = 0;
+
+        // Progresi kord manis & hangat (Fmaj7 -> E7 -> Am7 -> Cm7/F -> Bbmaj7 -> Bbm6 -> C7)
+        // Terinspirasi dari nuansa "Best Friend" (Rex Orange County)
+        this.sweetSequence = [
+          // Bar 1: Fmaj7 (You're my best friend...)
+          { notes: [174.61, 220.00, 261.63, 329.63], melody: 523.25, dur: 0.55 },
+          { notes: [], melody: 587.33, dur: 0.55 },
+          { notes: [261.63, 329.63], melody: 659.25, dur: 0.55 },
+          { notes: [], melody: 523.25, dur: 0.55 },
+
+          // Bar 2: E7 / G#dim7
+          { notes: [164.81, 207.65, 246.94, 293.66], melody: 493.88, dur: 0.55 },
+          { notes: [], melody: 523.25, dur: 0.55 },
+          { notes: [246.94, 293.66], melody: 587.33, dur: 0.55 },
+          { notes: [], melody: 493.88, dur: 0.55 },
+
+          // Bar 3: Am7
+          { notes: [220.00, 261.63, 329.63, 392.00], melody: 440.00, dur: 0.55 },
+          { notes: [], melody: 523.25, dur: 0.55 },
+          { notes: [329.63, 392.00], melody: 659.25, dur: 0.55 },
+          { notes: [], melody: 587.33, dur: 0.55 },
+
+          // Bar 4: Gm7 -> C9
+          { notes: [196.00, 233.08, 293.66, 349.23], melody: 523.25, dur: 0.55 },
+          { notes: [], melody: 493.88, dur: 0.55 },
+          { notes: [130.81, 233.08, 293.66, 329.63], melody: 440.00, dur: 0.55 },
+          { notes: [], melody: 392.00, dur: 0.55 },
+
+          // Bar 5: Bbmaj7 (I wanna be your favorite...)
+          { notes: [233.08, 293.66, 349.23, 440.00], melody: 587.33, dur: 0.55 },
+          { notes: [], melody: 659.25, dur: 0.55 },
+          { notes: [349.23, 440.00], melody: 698.46, dur: 0.55 },
+          { notes: [], melody: 587.33, dur: 0.55 },
+
+          // Bar 6: Bbm6 (Nostalgic warm resolve)
+          { notes: [233.08, 277.18, 349.23, 392.00], melody: 554.37, dur: 0.55 },
+          { notes: [], melody: 523.25, dur: 0.55 },
+          { notes: [277.18, 349.23], melody: 466.16, dur: 0.55 },
+          { notes: [], melody: 440.00, dur: 0.55 },
+
+          // Bar 7-8: Fmaj7 -> Csus4
+          { notes: [174.61, 220.00, 261.63, 329.63], melody: 523.25, dur: 0.65 },
+          { notes: [], melody: 440.00, dur: 0.65 },
+          { notes: [130.81, 220.00, 261.63, 349.23], melody: 392.00, dur: 0.65 },
+          { notes: [], melody: 440.00, dur: 0.65 }
+        ];
+
+        // Melodi perayaan ceria saat "Yes, I Will!" diklik
+        this.celebrationSequence = [
+          { notes: [261.63, 329.63, 392.00, 493.88], melody: 523.25, dur: 0.36 },
+          { notes: [], melody: 659.25, dur: 0.36 },
+          { notes: [329.63, 392.00], melody: 783.99, dur: 0.36 },
+          { notes: [], melody: 1046.50, dur: 0.45 },
+
+          { notes: [293.66, 349.23, 440.00, 523.25], melody: 880.00, dur: 0.36 },
+          { notes: [], melody: 783.99, dur: 0.36 },
+          { notes: [196.00, 293.66, 349.23, 493.88], melody: 659.25, dur: 0.36 },
+          { notes: [], melody: 783.99, dur: 0.45 }
+        ];
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume * 0.45;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, duration, isMelody = false) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+
+        // Gabungan sine + triangle lembut menyerupai Rhodes / Music Box
+        osc.type = isMelody ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peakGain = isMelody ? 0.24 : 0.085;
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(peakGain, now + 0.035);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 2.1);
+
+        osc.connect(noteGain);
+        noteGain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration * 2.2);
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying || this.useLocalFile) return;
+
+        const seq = this.isCelebrationMode ? this.celebrationSequence : this.sweetSequence;
+        const step = seq[this.stepIndex % seq.length];
+
+        if (step.notes && step.notes.length > 0) {
+          step.notes.forEach(n => this.playTone(n, step.dur, false));
+        }
+        if (step.melody) {
+          this.playTone(step.melody, step.dur, true);
+        }
+
+        this.stepIndex++;
+        this.timerId = setTimeout(() => this.scheduleNext(), step.dur * 1000);
+      }
+
+      start() {
+        if (this.useLocalFile) {
+          localAudioPlayer.play().catch(() => {});
+          this.isPlaying = true;
+          return;
+        }
+        this.initContext();
+        if (!this.isPlaying) {
+          this.isPlaying = true;
+          this.scheduleNext();
+        }
+      }
+
+      pause() {
+        this.isPlaying = false;
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+        if (this.useLocalFile) {
+          localAudioPlayer.pause();
+        }
+      }
+
+      setCelebrationMode() {
+        this.isCelebrationMode = true;
+        this.stepIndex = 0;
+      }
+
+      setVolume(val) {
+        this.volume = val;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(val * 0.45, this.ctx.currentTime, 0.05);
+        }
+        localAudioPlayer.volume = val;
+      }
+
+      playPopEffect() {
+        try {
+          this.initContext();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } catch (e) {}
+      }
+    }
+
+    const musicEngine = new RomanticMusicEngine();
+
+    /**
+     * =========================================================================
+     * 2. REFERENSI ELEMEN DOM & KONTROL MUSIK
+     * =========================================================================
+     */
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const letterScreen = document.getElementById('letterScreen');
+    const celebrationScreen = document.getElementById('celebrationScreen');
+    const musicPlayerBar = document.getElementById('musicPlayerBar');
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const eqVisualizer = document.getElementById('eqVisualizer');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const localAudioInput = document.getElementById('localAudioInput');
+    const localAudioPlayer = document.getElementById('localAudioPlayer');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackSubtitle = document.getElementById('trackSubtitle');
+
+    const para1 = document.getElementById('para1');
+    const para2 = document.getElementById('para2');
+    const para3 = document.getElementById('para3');
+    const skipTypingWrapper = document.getElementById('skipTypingWrapper');
+    const skipTypingBtn = document.getElementById('skipTypingBtn');
+    const questionSection = document.getElementById('questionSection');
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const teaseBubble = document.getElementById('teaseBubble');
+    const officialDateText = document.getElementById('officialDateText');
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+    const moreConfettiBtn = document.getElementById('moreConfettiBtn');
+    const particlesContainer = document.getElementById('particles-container');
+
+    function updatePlayerUI(playing) {
+      if (playing) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eqVisualizer.classList.add('eq-playing');
+        trackSubtitle.innerText = musicEngine.useLocalFile
+          ? 'Custom MP3 Audio • Playing'
+          : (musicEngine.isCelebrationMode ? 'Celebration Melody • Playing' : 'Music Box & Piano Arrangement • Playing');
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        eqVisualizer.classList.remove('eq-playing');
+        trackSubtitle.innerText = 'Paused — Ketuk Play untuk melanjutkan';
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (musicEngine.isPlaying) {
+        musicEngine.pause();
+        updatePlayerUI(false);
+      } else {
+        musicEngine.start();
+        updatePlayerUI(true);
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      musicEngine.setVolume(parseFloat(e.target.value));
+    });
+
+    // Opsi unggah file MP3 "Best Friend" lokal sendiri
+    localAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const fileURL = URL.createObjectURL(file);
+      musicEngine.pause();
+      musicEngine.useLocalFile = true;
+      localAudioPlayer.src = fileURL;
+      localAudioPlayer.volume = musicEngine.volume;
+
+      const cleanName = file.name.replace(/\.[^/.]+$/, '');
+      trackTitle.innerText = `♪ ${cleanName}`;
+      musicEngine.start();
+      updatePlayerUI(true);
+    });
+
+    /**
+     * =========================================================================
+     * 3. PARTIKEL KELOPAK BUNGA, BINTANG & HATI BERKILAUAN
+     * =========================================================================
+     */
+    function spawnParticle(isBurst = false) {
+      const particle = document.createElement('span');
+      const items = ['🌸', '✨', '💖', '🌷', '💕', '⭐', '🩷'];
+      particle.innerText = items[Math.floor(Math.random() * items.length)];
+      particle.className = 'floating-particle';
+
+      const leftPos = Math.random() * 100;
+      const fontSize = isBurst ? (Math.random() * 16 + 16) : (Math.random() * 12 + 12);
+      const duration = isBurst ? (Math.random() * 3 + 3.5) : (Math.random() * 5 + 6);
+
+      particle.style.left = `${leftPos}vw`;
+      particle.style.fontSize = `${fontSize}px`;
+      particle.style.animationDuration = `${duration}s`;
+
+      particlesContainer.appendChild(particle);
+      setTimeout(() => particle.remove(), duration * 1000);
+    }
+
+    setInterval(() => spawnParticle(false), 750);
+
+    /**
+     * =========================================================================
+     * 4. EFEK MENGETIK SURAT CINTA (TYPEWRITER)
+     * =========================================================================
+     */
+    const letterTexts = [
+      "Hai Nisa... makasih ya udah buka surat kecil ini.",
+      "Dari semua orang yang pernah hadir di hidupku, kamu itu selalu punya tempat yang paling beda. Jadi sahabat terbaikmu bikin aku sadar kalau setiap tawa, cerita receh, dan waktu bareng kamu selalu jadi bagian favorit di hariku.",
+      "Aku nggak cuma pengen jadi 'best friend' yang selalu ada buat kamu, tapi aku pengen jadi orang yang bisa jagain hati kamu, nemenin semua mimpi kamu, dan bikin kamu bahagia setiap hari..."
+    ];
+
+    let typingCancelled = false;
+
+    function finishTypingImmediately() {
+      typingCancelled = true;
+      para1.classList.remove('typewriter-cursor');
+      para2.classList.remove('typewriter-cursor');
+      para3.classList.remove('typewriter-cursor');
+
+      para1.textContent = letterTexts[0];
+      para2.textContent = letterTexts[1];
+      para3.textContent = letterTexts[2];
+
+      skipTypingWrapper.classList.add('hidden');
+      revealQuestionSection();
+    }
+
+    function revealQuestionSection() {
+      questionSection.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      questionSection.classList.add('opacity-100', 'translate-y-0');
+    }
+
+    async function typeParagraph(element, text, speed = 26) {
+      element.classList.add('typewriter-cursor');
+      for (let i = 0; i < text.length; i++) {
+        if (typingCancelled) return;
+        element.textContent += text.charAt(i);
+        await new Promise(res => setTimeout(res, speed));
+      }
+      element.classList.remove('typewriter-cursor');
+    }
+
+    async function startLetterTypewriter() {
+      await typeParagraph(para1, letterTexts[0], 30);
+      if (typingCancelled) return;
+      await new Promise(res => setTimeout(res, 250));
+
+      await typeParagraph(para2, letterTexts[1], 22);
+      if (typingCancelled) return;
+      await new Promise(res => setTimeout(res, 250));
+
+      await typeParagraph(para3, letterTexts[2], 22);
+      if (typingCancelled) return;
+
+      skipTypingWrapper.classList.add('hidden');
+      revealQuestionSection();
+    }
+
+    skipTypingBtn.addEventListener('click', finishTypingImmediately);
+
+    /**
+     * =========================================================================
+     * 5. TRANSISI MEMBUKA AMPLOP (STEP 1 -> STEP 2)
+     * =========================================================================
+     */
+    openLetterBtn.addEventListener('click', () => {
+      // Mulai musik "Best Friend" secara otomatis saat amplop dibuka
+      musicEngine.start();
+      updatePlayerUI(true);
+
+      // Tampilkan Mini Music Player
+      musicPlayerBar.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        musicPlayerBar.classList.remove('opacity-0', '-translate-y-4');
+        musicPlayerBar.classList.add('opacity-100', 'translate-y-0');
+      });
+
+      // Animasi amplop menghilang lembut
+      envelopeScreen.style.opacity = '0';
+      envelopeScreen.style.transform = 'scale(0.92) translateY(-16px)';
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        letterScreen.classList.remove('hidden');
+
+        requestAnimationFrame(() => {
+          letterScreen.classList.remove('opacity-0', 'scale-95');
+          letterScreen.classList.add('opacity-100', 'scale-100');
+          startLetterTypewriter();
+        });
+      }, 450);
+    });
+
+    /**
+     * =========================================================================
+     * 6. LOGIKA TOMBOL "NGGAK 😅" MENGHINDAR & TOMBOL "YES, I WILL! 💖" MEMBESAR
+     * =========================================================================
+     */
+    const teasePhrases = [
+      "Eits, nggak kena! 😜",
+      "Yakin nih mau klik nggak? 🥺",
+      "Coba pencet yang sebelahnya aja 😉",
+      "Tombol ini lagi rusak hehe 🛠️✨",
+      "Wlee, lari dulu ah~ 🏃💨",
+      "Nisa jangan ragu-ragu dong 💕",
+      "Hampir aja! Tapi nggak bisa diklik 😝",
+      "Udah, klik 'Yes, I Will!' aja biar resmi 🥰"
+    ];
+
+    let teaseIndex = 0;
+    let isNoBtnFloating = false;
+    let yesBtnScale = 1;
+
+    function dodgeNoButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      musicEngine.playPopEffect();
+
+      // Pindahkan tombol "Nggak" ke body dengan position: fixed agar bebas berpindah di layar
+      if (!isNoBtnFloating) {
+        const rect = noBtn.getBoundingClientRect();
+        document.body.appendChild(noBtn);
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = `${rect.left}px`;
+        noBtn.style.top = `${rect.top}px`;
+        noBtn.style.margin = '0';
+        isNoBtnFloating = true;
+      }
+
+      // Hitung area aman agar tombol tetap di dalam viewport HP maupun desktop
+      const margin = 20;
+      const topSafeMargin = 78; // Menghindari area Mini Music Player di atas
+      const btnW = noBtn.offsetWidth || 115;
+      const btnH = noBtn.offsetHeight || 48;
+
+      const maxX = Math.max(margin, window.innerWidth - btnW - margin);
+      const maxY = Math.max(topSafeMargin, window.innerHeight - btnH - margin);
+
+      const currentX = parseFloat(noBtn.style.left) || margin;
+      const currentY = parseFloat(noBtn.style.top) || topSafeMargin;
+
+      let nextX, nextY;
+      let tries = 0;
+      do {
+        nextX = Math.floor(Math.random() * (maxX - margin)) + margin;
+        nextY = Math.floor(Math.random() * (maxY - topSafeMargin)) + topSafeMargin;
+        tries++;
+      } while (
+        Math.hypot(nextX - currentX, nextY - currentY) < 95 &&
+        tries < 12
+      );
+
+      const tilt = (Math.random() - 0.5) * 18;
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+      noBtn.style.transform = `rotate(${tilt}deg)`;
+
+      // Ubah teks balon godaan
+      teaseBubble.textContent = teasePhrases[teaseIndex % teasePhrases.length];
+      teaseIndex++;
+
+      // Perbesar ukuran tombol "Yes, I Will! 💖" sedikit demi sedikit
+      if (yesBtnScale < 1.38) {
+        yesBtnScale += 0.055;
+        yesBtn.style.scale = `${yesBtnScale}`;
+      }
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+    noBtn.addEventListener('click', dodgeNoButton);
+
+    // Jaga agar tombol "Nggak" tetap di dalam layar saat orientasi/ukuran layar berubah
+    window.addEventListener('resize', () => {
+      if (isNoBtnFloating && noBtn.style.display !== 'none') {
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - noBtn.offsetWidth - margin);
+        const maxY = Math.max(76, window.innerHeight - noBtn.offsetHeight - margin);
+        const curX = parseFloat(noBtn.style.left) || margin;
+        const curY = parseFloat(noBtn.style.top) || 76;
+
+        noBtn.style.left = `${Math.min(curX, maxX)}px`;
+        noBtn.style.top = `${Math.min(curY, maxY)}px`;
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. PERAYAAN SPESIAL SAAT "YES, I WILL! 💖" DIKLIK (STEP 4)
+     * =========================================================================
+     */
+    function launchCelebrationConfetti() {
+      if (typeof confetti === 'function') {
+        const palette = ['#f43f5e', '#ec4899', '#a855f7', '#fb7185', '#f59e0b'];
+
+        confetti({
+          particleCount: 90,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: palette
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 50,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0, y: 0.65 },
+            colors: palette
+          });
+          confetti({
+            particleCount: 50,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1, y: 0.65 },
+            colors: palette
+          });
+        }, 220);
+      }
+
+      // Hujan partikel hati & kelopak bunga tambahan
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => spawnParticle(true), i * 75);
+      }
+    }
+
+    function formatIndonesianDate() {
+      const now = new Date();
+      const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      };
+      const formattedDate = now.toLocaleDateString('id-ID', options);
+      officialDateText.textContent = formattedDate;
+
+      // Perbarui link WhatsApp dengan tanggal hari ini
+      const waMessage = `Yes, I will be your girlfriend! 💖✨\nOfficially Together — ${formattedDate} 💕`;
+      whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+    }
+
+    yesBtn.addEventListener('click', () => {
+      // Sembunyikan tombol "Nggak"
+      noBtn.style.display = 'none';
+
+      // Beralih ke melodi perayaan jika menggunakan synthesizer bawaan
+      if (!musicEngine.useLocalFile) {
+        musicEngine.setCelebrationMode();
+        if (!musicEngine.isPlaying) {
+          musicEngine.start();
+        }
+        trackTitle.innerText = '♪ Best Friend (Celebration Ver.) — For Nisa';
+        updatePlayerUI(true);
+      }
+
+      formatIndonesianDate();
+      launchCelebrationConfetti();
+
+      // Transisi kartu surat ke kartu sertifikat resmi
+      letterScreen.style.opacity = '0';
+      letterScreen.style.transform = 'scale(0.92) translateY(-14px)';
+
+      setTimeout(() => {
+        letterScreen.classList.add('hidden');
+        celebrationScreen.classList.remove('hidden');
+
+        requestAnimationFrame(() => {
+          celebrationScreen.classList.remove('opacity-0', 'scale-90');
+          celebrationScreen.classList.add('opacity-100', 'scale-100');
+        });
+      }, 420);
+    });
+
+    moreConfettiBtn.addEventListener('click', () => {
+      musicEngine.playPopEffect();
+      launchCelebrationConfetti();
+    });
+  </script>
+</body>
+</html>
+```
